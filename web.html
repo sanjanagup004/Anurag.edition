@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080908" />
+  <meta name="description" content="Anurag Gupta — Video Editor, Motion Graphics Artist and Visual Storyteller." />
+  <title>Anurag Gupta® — Visual Artist & Editor</title>
+  <style>
+    :root {
+      --bg: #080908;
+      --panel: #11130f;
+      --green: #b7ff36;
+      --text: #f4f5f0;
+      --muted: #9a9e94;
+      --line: rgba(183,255,54,.18);
+      --font: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+- { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--green); color: var(--bg); }
+    
+    .cursor-glow { position: fixed; width: 320px; height: 320px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(183,255,54,.065), transparent 68%); transform: translate(-50%,-50%); }
+    .noise { position: fixed; inset: 0; pointer-events: none; z-index: 10; opacity: .035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin: auto; position: relative; z-index: 1; }
+    
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(8,9,8,.78); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .logo { font-size: 1.15rem; font-weight: 900; letter-spacing: -.07em; }
+    .logo span { color: var(--green); }
+    .navlinks { display: flex; gap: 28px; align-items: center; color: #c5c8bf; font-size: .82rem; }
+    .navlinks a:hover { color: var(--green); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--green); color: var(--bg); background: var(--green); padding: 13px 18px; border-radius: 3px; font-size: .8rem; font-weight: 800; transition: transform .25s, background .25s, color .25s; }
+    .nav-cta:hover, .button:hover { transform: translateY(-3px); background: transparent; color: var(--green); }
+    .menu-btn { display: none; color: var(--green); background: none; border: 0; font-size: 1.5rem; cursor: pointer; }
+    
+    .hero { min-height: 82vh; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding-top: 80px; padding-bottom: 90px; }
+    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .19em; font-size: .72rem; font-weight: 800; display: flex; gap: 12px; align-items: center; }
+    .eyebrow:before { content: ""; width: 30px; height: 1px; background: var(--green); }
+    h1 { font-size: clamp(3.4rem, 8vw, 7.8rem); line-height: .91; letter-spacing: -.085em; margin: 26px 0; font-weight: 900; }
+    h1 em { font-style: normal; color: var(--green); }
+    .hero-copy { max-width: 540px; color: var(--muted); line-height: 1.8; font-size: 1rem; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .button.secondary { color: var(--text); background: transparent; border-color: rgba(255,255,255,.24); }
+    .button.secondary:hover { color: var(--green); border-color: var(--green); }
+    
+    .scroll-note { position: absolute; bottom: 22px; left: 0; color: #70756a; font-size: .67rem; letter-spacing: .15em; text-transform: uppercase; }
+    
+    .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 18px 0; color: var(--green); font-size: .8rem; font-weight: 800; letter-spacing: .13em; white-space: nowrap; }
+    .marquee-track { display: inline-block; animation: marquee 24s linear infinite; }
+    
+    section { padding: 110px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+    .section-head h2 { font-size: clamp(2.4rem, 5vw, 4.6rem); letter-spacing: -.075em; line-height: .98; margin-top: 15px; }
+    .section-head p { max-width: 350px; color: var(--muted); line-height: 1.7; font-size: .9rem; }
+    
+    /* Ensure the grid takes up the full width */
+    .work-grid { 
+        display: grid; 
+        grid-template-columns: 1fr; 
+        gap: 24px; 
+    }
+
+    /* The main project block: curved corners and proper padding */
+    .project { 
+        min-height: 700px; 
+        background: var(--panel); 
+        border: 1px solid rgba(255,255,255,.08); 
+        border-radius: 24px; /* Curved block */
+        position: relative; 
+        overflow: hidden; /* Ensures the video respects the curved corners */
+        display: flex; 
+        align-items: end; 
+        padding: 40px; /* Increased padding for an aesthetic, breathable look */
+        transition: border-color .3s, transform .3s; 
+    }
+
+    .project:hover { 
+        border-color: var(--green); 
+        transform: translateY(-4px); 
+    }
+
+    /* Make the video cover the entire block */
+    .project-visual { 
+        position: absolute; 
+        inset: 0; 
+        background: linear-gradient(135deg, #10120e, #080908); 
+        transition: transform .6s; 
+        overflow: hidden;
+    }
+
+    .project-visual iframe { 
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        min-width: 1245px;
+        min-height: 100%;
+        transform: translate(-50%, -50%);
+        border: 0;
+        pointer-events: none;
+    }
+
+    /* Add a subtle dark gradient over the video so the white text is always readable */
+    .project-visual::after { 
+        content: ""; 
+        position: absolute; 
+        inset: 0; 
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%); 
+        pointer-events: none;
+    }
+
+    .project:hover .project-visual { 
+        transform: scale(1.03); 
+    }
+
+    /* Mute Button positioned top-right */
+    .mute-btn {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: background 0.3s, transform 0.3s;
+        pointer-events: auto; /* Ensures it is clickable over the link */
+    }
+
+    .mute-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+    }
+
+    .mute-btn svg {
+        width: 22px;
+        height: 22px;
+        fill: #ffffff; /* Pure white icon */
+    }
+
+    /* Typography and Info layout */
+    .project-info { 
+        position: relative; 
+        z-index: 2; 
+        width: 100%; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: end; 
+        gap: 20px; 
+        pointer-events: none; 
+    }
+
+    .project-info small { 
+        color: var(--green); 
+        letter-spacing: .15em; 
+        font-size: .75rem; 
+        text-transform: uppercase; 
+        font-weight: 600;
+    }
+
+    /* Increased font size and refined aesthetic for the heading */
+    .project-info h2 { 
+        font-size: 3.5rem; /* Much larger, cinematic typography */
+        margin-top: 12px; 
+        letter-spacing: -0.03em; 
+        line-height: 1.05;
+        font-weight: 400;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Enhances readability */
+    }
+
+    .project-info p { 
+        color: #d1d4cd; 
+        font-size: 1.05rem; 
+        margin-top: 16px; 
+    }
+
+    .arrow { 
+        width: 50px; 
+        height: 50px; 
+        flex: 0 0 auto; 
+        border: 1px solid rgba(255,255,255,.3); 
+        border-radius: 50%; 
+        display: grid; 
+        place-items: center; 
+        transition: .25s; 
+        font-size: 1.2rem;
+    }
+
+    .project:hover .arrow { 
+        background: var(--green); 
+        border-color: var(--green); 
+        color: #000; 
+    }
+    
+    .creative-showcase{margin:10px 0 70px;position:relative}
+
+    /* ----------------------------------------------------
+       PURE WHITE AUDIO BUTTONS (No Backgrounds)
+       ---------------------------------------------------- */
+    
+    /* Main Video Mute Button */
+    .mute-btn {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        background: transparent;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 20;
+        pointer-events: auto;
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.2s ease;
+        padding: 0;
+    }
+    .mute-btn:hover {
+        transform: scale(1.15);
+    }
+    .project:hover .mute-btn { opacity: 1; }
+
+    /* Reel Mute Button */
+    .reel-mute-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: transparent;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 20;
+        pointer-events: auto;
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.2s ease;
+        padding: 0;
+    }
+    .reel-mute-btn:hover {
+        transform: scale(1.15);
+    }
+    .reel:hover .reel-mute-btn {
+        opacity: 1;
+    }
+
+    /* ----------------------------------------------------
+       INFINITE REELS CSS (GLITCH FIXED)
+       ---------------------------------------------------- */
+    .carousel-wrapper {
+        position: relative;
+        width: 100vw;
+        overflow: hidden;
+        padding: 60px 0;
+        cursor: grab;
+    }
+    .carousel-wrapper:active { cursor: grabbing; }
+
+    .carousel-track {
+        display: flex;
+        gap: 24px;
+        width: max-content;
+        will-change: transform; 
+        padding-left: 24px; 
+        align-items: center;
+    }
+
+    .reel {
+        width: 220px; 
+        aspect-ratio: 9/16;
+        border-radius: 20px;
+        overflow: hidden;
+        background-color: #1a1a1a;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, border-color 0.3s ease;
+        position: relative;
+    }
+    .reel iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        pointer-events: none; 
+    }
+
+    /* Gradient overlay to ensure reel text is readable */
+    .reel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 35%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* Reel Text Information */
+    .reel-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px 18px;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        pointer-events: none;
+    }
+    .reel-info h3 {
+        color: #ffffff;
+        font-size: 1.1rem;
+        font-weight: 800;
+        line-height: 1.15;
+        margin: 0;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .reel-info p {
+        color: var(--green);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin: 0;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    /* FIX FOR BOUNCING GLITCH: 
+       We only dim non-hovered reels. We DO NOT scale the entire track anymore. */
+    .carousel-track:hover .reel:not(:hover) {
+        opacity: 0.5;
+    }
+    /* Enlarge the specific hovered reel smoothly */
+    .carousel-track .reel:hover {
+        transform: scale(1.08); 
+        opacity: 1;
+        border-color: var(--green);
+        z-index: 10;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .about-card { padding: 30px; background: var(--panel); border: 1px solid var(--line); }
+    .about-card .big { color: var(--green); font-size: 4.5rem; line-height: 1; letter-spacing: -.08em; font-weight: 900; }
+    .about-card p { color: var(--muted); margin-top: 14px; line-height: 1.7; }
+    .about-text h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: .98; letter-spacing: -.07em; margin: 16px 0 24px; }
+    .about-text h2 span { color: var(--green); }
+    .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 16px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+    .skill { border: 1px solid rgba(255,255,255,.14); padding: 10px 13px; font-size: .76rem; color: #d9ddd3; }
+    
+    /* ----------------------------------------------------
+       NEW CAPABILITIES SECTION DESIGN (UPDATED)
+       ---------------------------------------------------- */
+    .services-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); margin-top: 40px; }
+    
+    .service-row { 
+      border-bottom: 1px solid var(--line); 
+      padding: 45px 0; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      cursor: pointer; 
+      transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); 
+      position: relative; 
+      overflow: hidden; 
+      z-index: 1;
+    }
+    
+    .service-row::after { 
+      content: ""; 
+      position: absolute; 
+      left: 0; 
+      top: 0; 
+      width: 0; 
+      height: 100%; 
+      background: var(--green); 
+      transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1); 
+      z-index: -1; 
+    }
+    
+    .service-row:hover { 
+      padding-left: 30px; 
+      padding-right: 30px; 
+    }
+    
+    .service-row:hover::after { 
+      width: 100%; 
+    }
+    
+    .serv-num { 
+      font-size: 1.1rem; 
+      color: var(--green); 
+      font-weight: 700; 
+      width: 10%; 
+      transition: all 0.5s ease; 
+    }
+    
+    .serv-title { 
+      font-size: clamp(2rem, 4vw, 3.5rem); 
+      font-weight: 900; 
+      letter-spacing: -0.04em; 
+      color: var(--text); 
+      width: 45%; 
+      transition: color 0.4s ease, transform 0.5s ease; 
+    }
+    
+    .serv-desc { 
+      font-size: 1rem; 
+      color: var(--muted); 
+      width: 35%; 
+      line-height: 1.6; 
+      opacity: 0; 
+      transform: translateY(15px); 
+      transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); 
+    }
+    
+    .serv-icon { 
+      width: 10%; 
+      text-align: right; 
+      font-size: 2.5rem; 
+      color: var(--green); 
+      opacity: 0; 
+      transform: translateX(-20px) rotate(-45deg); 
+      transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); 
+    }
+    
+    /* Correcting Color Theory on Hover (Dark text on Green background) */
+    .service-row:hover .serv-title { color: var(--bg); transform: translateX(10px); }
+    .service-row:hover .serv-num { color: var(--bg); }
+    .service-row:hover .serv-desc { opacity: 1; transform: translateY(0); color: var(--bg); }
+    .service-row:hover .serv-icon { opacity: 1; transform: translateX(0) rotate(0deg); color: var(--bg); }
+/* ----------------------------------------------------
+       DUAL MARQUEE BRAND LOGOS (GLITCH FREE)
+       ---------------------------------------------------- */
+    .brand-marquee-container {
+      overflow: hidden;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 40px 0;
+      border-block: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    
+    .brand-track {
+      display: flex;
+      width: max-content;
+    }
+
+    /* This wrapper perfectly calculates the loop width */
+    .brand-set {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      padding-right: 60px; /* Crucial: Matches the gap to hide the seam */
+      flex-shrink: 0;
+    }
+    
+    .brand-track img {
+      height: 90px; /* Increased size to make them big */
+      object-fit: contain;
+      filter: none; /* Removed grayscale to keep original colors */
+      opacity: 1; /* Full opacity so they are clearly visible */
+      transition: transform 0.3s ease;
+      flex-shrink: 0; 
+    }
+    
+    .brand-track img:hover {
+      transform: scale(1.1); /* Slight pop effect on hover */
+    }
+
+    .track-left-right {
+      animation: marqueeLeftRight 30s linear infinite;
+    }
+
+    .track-right-left {
+      animation: marqueeRightLeft 30s linear infinite;
+    }
+
+    /* Because we use exactly TWO identical .brand-sets, we animate exactly 50% */
+    @keyframes marqueeLeftRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    @keyframes marqueeRightLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    .contact { background: var(--green); color: var(--bg); padding: 80px 0; }
+    .contact-layout { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .contact-header { max-width: 600px; margin-bottom: 40px; }
+    .contact-header .eyebrow { color: var(--bg); justify-content: center; }
+    .contact-header .eyebrow:before { display: none; }
+    .contact-header h2 { font-size: clamp(3rem, 8vw, 7rem); line-height: .9; letter-spacing: -.085em; margin: 24px 0; color: var(--bg); }
+    .contact-header p { line-height: 1.7; font-size: 1.1rem; margin-bottom: 24px; }
+    
+    .contact-form { background: var(--bg); border: 1px solid rgba(183,255,54,0.3); padding: 48px; width: 100%; max-width: 700px; border-radius: 12px; text-align: left; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin-bottom: 8px; font-weight: 700; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; background: #11130f; border: 1px solid #1a2015; color: #ffffff; padding: 14px 16px; font-family: inherit; font-size: 14px; outline: none; transition: border-color 0.3s ease, box-shadow 0.3s ease; border-radius: 4px; appearance: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); box-shadow: 0 0 10px rgba(183,255,54,0.1); }
+    .form-group select option { background: #11130f; color: #ffffff; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    
+    .btn-primary { width: 100%; background: var(--green); color: var(--bg); padding: 18px; font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: background 0.3s, transform 0.3s; }
+    .btn-primary:hover { background: #c5ff5c; transform: translateY(-2px); }
+
+    footer { padding: 40px 0; color: var(--muted); font-size: .8rem; }
+    .footer-content { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+    .footer-socials { display: flex; gap: 24px; }
+    .footer-socials a { color: var(--muted); transition: color 0.3s, transform 0.3s; display: flex; align-items: center; justify-content: center; }
+    .footer-socials a:hover { color: var(--green); transform: scale(1.15) translateY(-3px); }
+    .footer-socials svg { width: 28px; height: 28px; fill: currentColor; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.035); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 40px; }
+      .hero-art { min-height: 350px; }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .navlinks { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 22px 24px; background: #0c0e0b; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--line); }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      /* Responsive New Capabilities Section */
+      .service-row { flex-wrap: wrap; padding: 35px 0; }
+      .service-row:hover { padding-left: 15px; padding-right: 15px; }
+      .serv-num { width: 100%; margin-bottom: 12px; font-size: 0.9rem; }
+      .serv-title { width: 100%; font-size: 2.5rem; margin-bottom: 15px; }
+      .serv-desc { width: 100%; opacity: 1; transform: translateY(0); }
+      .serv-icon { display: none; }
+    }
+    @media (max-width: 768px) {
+      .reel { width: 180px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1200px); }
+      .nav { height: 68px; }
+      .navlinks { top: 68px; }
+      .hero { min-height: auto; padding: 70px 0; }
+      h1 { font-size: clamp(3.2rem, 17vw, 5.5rem); }
+      .hero-art { min-height: 300px; }
+      .orb { width: 130px; height: 130px; }
+      .hero-art:before { width: 240px; height: 240px; }
+      .hero-art:after { width: 290px; height: 290px; }
+      section { padding: 75px 0; }
+      .work-grid { grid-template-columns: 1fr; }
+      .project { min-height: 280px; }
+      .project-visual iframe { min-width: 500px; }
+      .contact { padding: 65px 0; }
+      .contact-form { padding: 30px 20px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    .whatsapp-fab { position: fixed; bottom: 32px; right: 32px; z-index: 999; display: flex; align-items: center; gap: 12px; }
+    .whatsapp-fab a { width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+    .whatsapp-fab a:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+    .whatsapp-fab a svg { width: 32px; height: 32px; fill: #fff; }
+    .whatsapp-fab a::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(37,211,102,0.35); animation: wa-pulse 2.5s ease-out infinite; }
+    @keyframes wa-pulse { 0% { transform: scale(1); opacity: 0.8; } 70% { transform: scale(1.55); opacity: 0; } 100% { transform: scale(1.55); opacity: 0; } }
+    .whatsapp-tooltip { background: #1a1a1a; border: 1px solid rgba(37,211,102,0.3); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; padding: 8px 16px; border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(10px); transition: opacity 0.3s, transform 0.3s; }
+    .whatsapp-fab:hover .whatsapp-tooltip { opacity: 1; transform: translateX(0); }
+    @media (max-width:768px) { .whatsapp-fab { bottom: 20px; right: 20px; } .whatsapp-tooltip { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#home">ANURAG<span>Z</span>®</a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#about">About</a><a href="#services">Capabilities</a><a href="#brands">Brands</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Independent creative professional</div>
+        <h1>MAKING<br>IMAGES <em>MOVE.</em></h1>
+        <p class="hero-copy">I'm Anurag Gupta — a video editor, motion graphics artist and visual storyteller. I turn ideas into cinematic experiences through sharp editing, thoughtful design and impactful visual effects.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">EXPLORE MY WORK <span>↗</span></a>
+          <a class="button secondary" href="#about">MORE ABOUT ME</a>
+        </div>
+        <div class="scroll-note">Scroll to explore ↓</div>
+      </div>
+      <img src="Web - Anurag Profile-2.png" alt="Cinematic Film Camera" width="" height="650">
+        
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">VIDEO EDITING ✳ MOTION GRAPHICS ✳ VISUAL EFFECTS ✳ COLOR GRADING ✳ BRAND FILMS ✳ STORYTELLING ✳ VIDEO EDITING ✳ MOTION GRAPHICS ✳ VISUAL EFFECTS ✳ COLOR GRADING ✳ BRAND FILMS ✳ STORYTELLING ✳ </div></div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Selected projects</div><h2>WORK THAT<br><span style="color:var(--green)">SPEAKS.</span></h2></div>
+          <p>A selection of films, edits and visual experiments built around rhythm, emotion and detail. Replace these sample tiles with your own videos and project links.</p>
+        </div>
+    
+    <div class="work-grid">
+      <a class="project reveal" href="javascript:void(0)">
+        
+        <!-- Full-cover Vimeo video container -->
+        <div class="project-visual">
+           <iframe id="main-project-video" src="https://player.vimeo.com/video/1252426843?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Cinematic Storytelling"></iframe>
+        </div>
+        
+        <!-- Mute Button (Top Right) with an embedded white SVG icon -->
+        <button id="main-mute-btn" class="mute-btn" aria-label="Toggle Audio">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 5L6 9H2v6h4l5 4V5zm8 7c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
+
+        <!-- Project info with updated typography sizes -->
+        <div class="project-info">
+          <div>
+            <small>01 / FILM & VFX</small> 
+            <h2>Cinematic <br><span style="color:var(--green)">Storytelling</span></h2>
+            <p>Editing · Compositing · Sound design</p>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+        
+      </a>
+    </div>
+  </div>
+
+
+      <h1 style="text-align:center;margin-top:80px;color:var(--green)">My Work</h1>
+      <h2><center>Infinite Reels</center></h2>
+      <p style="text-align:center; color:#888; margin-bottom:40px; font-size: 1.1rem;">Auto-scrolling • Swipe & Hover • Sound on touch</p>
+
+      <div class="carousel-wrapper" id="carouselWrapper">
+          <div class="carousel-track" id="carouselTrack">
+              <!-- Original 11 Vimeo reels -->
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426644?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Indian Host Dish"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Indian Host Dish</h3>
+                  <p>Food Promo</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426622?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="WeOnGo Edit"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>WeOnGo Edit</h3>
+                  <p>Commercial</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426675?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Butter Chicken"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Butter Chicken</h3>
+                  <p>Food Promo</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426511?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Rasoi Master"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Rasoi Master</h3>
+                  <p>Brand Ad</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426419?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Shere"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Shere</h3>
+                  <p>Motion Graphic</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426286?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Test 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Test 2</h3>
+                  <p>Visual Effects</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426705?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="CDC Media"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>CDC Media</h3>
+                  <p>Advertisement</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426549?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Raga of Revenge"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Raga of Revenge</h3>
+                  <p>Social Edit</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426040?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Tulasi"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Tulasi</h3>
+                  <p>Brand Story</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426785?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Sample Reel 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Sample Reel 2</h3>
+                  <p>Showcase</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe src="https://player.vimeo.com/video/1252426470?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen; picture-in-picture" title="Stylaria Text 5"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>Stylaria Text 5</h3>
+                  <p>Typography</p>
+                </div>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-card reveal"><div class="big">2020<span style="font-size:2rem">+</span></div><p>My creative journey began in 2020, driven by a curiosity for filmmaking, visual storytelling and the craft behind every frame.</p><div style="height:1px;background:var(--line);margin:25px 0"></div><div class="eyebrow">Based in Kanpur, India</div></div>
+        <div class="about-text reveal"><div class="eyebrow">A little about me</div><h2>CREATIVE THINKING.<br><span>PRECISE EXECUTION.</span></h2><p>I’m Anurag Gupta, an editor and visual artist focused on creating content that feels cinematic, intentional and memorable. From fast-paced social edits to polished brand visuals, I bring together timing, sound, color and motion to support the story.</p><p>I enjoy collaborating with brands, creators and production teams to turn raw footage and ambitious ideas into a finished visual experience.</p><div class="skills"><span class="button">Adobe After Effects</span><span class="button">Premiere Pro</span><span class="button">DaVinci Resolve</span><span class="button">Blender</span><span class="button">Motion Graphics</span><span class="button">VFX Compositing</span><span class="button">Color Grading</span><span class="button">Sound Design</span></div></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">What I do</div>
+            <h2><span style="color:var(--green)">CAPABILITY.</span></h2>
+          </div>
+          <p>From the first cut to final delivery, each detail is shaped to serve the story and strengthen the visual identity.</p>
+        </div>
+        <div class="services-list reveal">
+          <div class="service-row">
+            <div class="serv-num">01 /</div>
+            <div class="serv-title">Video Editing</div>
+            <div class="serv-desc">Story-led edits, social content, trailers, pacing and polished finishing.</div>
+            <div class="serv-icon"></div>
+          </div>
+          <div class="service-row">
+            <div class="serv-num">02 /</div>
+            <div class="serv-title">AI-Powered Film</div>
+            <div class="serv-desc">Dynamic typography, transitions, animated graphics and title sequences.</div>
+            <div class="serv-icon"></div>
+          </div>
+          <div class="service-row">
+            <div class="serv-num">03 /</div>
+            <div class="serv-title">Graphic Design</div>
+            <div class="serv-desc">Story-led edits, social content, trailers, pacing and polished finishing.</div>
+            <div class="serv-icon"></div>
+          </div>
+          <div class="service-row">
+            <div class="serv-num">04 /</div>
+            <div class="serv-title">Motion Graphics</div>
+            <div class="serv-desc">Dynamic typography, transitions, animated graphics and title sequences.</div>
+            <div class="serv-icon"></div>
+          </div>
+          <div class="service-row">
+            <div class="serv-num">05 /</div>
+            <div class="serv-title" >VFX & CGI</div>
+            <div class="serv-desc">Visual enhancements, cleanup, compositing and cinematic effects.</div>
+            <div class="serv-icon"></div>
+          </div>
+          <div class="service-row">
+            <div class="serv-num">06 /</div>
+            <div class="serv-title">Color & Sound</div>
+            <div class="serv-desc">Color grading, visual balance, sound design and delivery-ready exports.</div>
+            <div class="serv-icon"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brands">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Selected collaborations</div><h2>MADE WITH<br><span style="color:var(--green)">GOOD PEOPLE.</span></h2></div>
+          <p>Use this section to highlight verified brand, production and agency collaborations relevant to each project.</p>
+        </div>
+      </div>
+      
+      <!-- Infinite scrolling logo tracks -->
+      <div class="brand-marquee-container reveal">
+        
+        <!-- Track 1: Moving Left to Right -->
+        <div class="brand-track track-left-right">
+          <!-- SET 1 -->
+          <div class="brand-set">
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+             <!-- Repeated inside the set to ensure it fills ultra-wide screens -->
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+          </div>
+          <!-- SET 2 (Exact Duplicate for the endless loop) -->
+          <div class="brand-set" aria-hidden="true">
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+          </div>
+        </div>
+
+        <!-- Track 2: Moving Right to Left -->
+        <div class="brand-track track-right-left">
+          <!-- SET 1 -->
+          <div class="brand-set">
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">            
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+
+            <!-- Repeated -->
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">            
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+          </div>
+          <!-- SET 2 -->
+          <div class="brand-set" aria-hidden="true">
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">            
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+
+            <!-- Repeated -->
+            <img src="829299272_18630661216031035_2971971350859052790_n.jpg" alt="Brand Logo 12">
+            <img src="821267764_17969191803175095_9094922272723429345_n.jpg" alt="Brand Logo 11">            
+            <img src="729636610_18144943900524639_8866316628488657654_n.jpg" alt="Brand Logo 10">
+            <img src="632155135_18217861243310794_2139219055484994635_n.jpg" alt="Brand Logo 9">
+            <img src="559413785_17851497273557807_2416248767172365281_n.jpg" alt="Brand Logo 8">
+            <img src="438418561_935428261389354_6444504534683347262_n.jpg" alt="Brand Logo 7">
+            <img src="436491511_2139806189727313_5651612996422433150_n.jpg" alt="Brand Logo 6">
+            <img src="429309501_953679396120491_6384032738394760505_n.jpg" alt="Brand Logo 5">
+            <img src="331998353_188498403792169_7509856307678382877_n.jpg" alt="Brand Logo 4">
+            <img src="323753265_851388859412470_7300272511158678419_n.jpg" alt="Brand Logo 3">
+            <img src="25023572_1360168417439824_1809475717579145216_n.jpg" alt="Brand Logo 2">
+            <img src="6ab4a93ea71040942a534dd5_stylariatech.webp" alt="Brand Logo 1">
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap reveal contact-layout">
+        <div class="contact-header">
+          <div class="eyebrow">Have a project in mind?</div>
+          <h2>LET'S MAKE<br>SOMETHING<br>CREATIVE.</h2>
+          <p>Have a film, campaign or creative idea that needs the right visual treatment? Let’s talk about what we can build together.</p>
+          <a class="button"  href="mailto:anuragz.edition@gmail.com">START A CONVERSATION ↗</a>
+        </div>
+        <form action="https://formsubmit.co/anuragz.edition@gmail.com" method="POST" class="contact-form">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://yourwebsite.com/thanks.html">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" name="Name" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="Phone" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="Email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Interested In</label>
+            <select>
+              <option value="">Select an option...</option>
+              <option>Video Editing & Post Production</option>
+              <option>Motion Graphics & Animation</option>
+              <option>VFX & Compositing</option>
+              <option>Color Grading</option>
+              <option>Full Brand Film</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell me about your project, timeline, and goals..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Enquiry ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-content">
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/anurag-gupta-107322307" target="_blank" rel="noreferrer" aria-label="LinkedIn Profile">
+          <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/anuragz.edition?mdxt=Mno0YjJibDVpem1v" target="_blank" rel="noreferrer" aria-label="Instagram Profile">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.7-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+      <span>© <span id="year"></span> Anurag Gupta. Crafted with intent.</span>
+      <a href="#home" style="text-decoration: underline;">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="whatsapp-fab">
+    <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+    <a href="https://wa.me/917376081888" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Vimeo Player API -->
+  <script src="https://player.vimeo.com/api/player.js"></script>
+
+  <script>
+    // General UI Interactions
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const glow = document.querySelector('.cursor-glow');
+    window.addEventListener('pointermove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    }, { passive: true });
+
+    // Pure White SVG Icons for Mute/Unmute
+    const muteSVG = `<svg viewBox="0 0 24 24" width="24" height="24" fill="white" style="filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.6));"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>`;
+    const unmuteSVG = `<svg viewBox="0 0 24 24" width="24" height="24" fill="white" style="filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.6));"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>`;
+
+    // Handle Main Project Video Mute Toggle (Completely Independent - Vimeo)
+    const mainProjectIframe = document.getElementById('main-project-video');
+    const mainMuteBtn = document.getElementById('main-mute-btn');
+    if (mainProjectIframe && mainMuteBtn) {
+        const mainPlayer = new Vimeo.Player(mainProjectIframe);
+        let isMainMuted = true;
+        mainPlayer.setVolume(0.5).catch(() => {});
+        mainPlayer.setMuted(true).catch(() => {});
+        mainMuteBtn.innerHTML = muteSVG;
+
+        mainMuteBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            isMainMuted = !isMainMuted;
+            mainPlayer.setMuted(isMainMuted).catch(() => {});
+            if (!isMainMuted) {
+                mainPlayer.setVolume(0.5).catch(() => {});
+            }
+            mainMuteBtn.innerHTML = isMainMuted ? muteSVG : unmuteSVG;
+        });
+    }
+
+    // Infinite Auto-Scrolling Carousel Logic
+    document.addEventListener('DOMContentLoaded', () => {
+        const track = document.getElementById('carouselTrack');
+        const wrapper = document.getElementById('carouselWrapper');
+        const originalReels = Array.from(track.children);
+        const numOriginals = originalReels.length;
+
+        // Global Mute State for Reels (Default: audio OFF. True means audio IS playing on hover)
+        let isGlobalAudioON = false;
+
+        // 1. DUPLICATE REELS FOR INFINITE LOOP
+        for (let i = 0; i < 3; i++) {
+            originalReels.forEach(reel => {
+                let clone = reel.cloneNode(true);
+                track.appendChild(clone);
+            });
+        }
+
+        let isDragging = false;
+        let isHovering = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        let previousTranslate = 0;
+        let animationID;
+        let singleSetWidth = 0;
+        const AUTO_SCROLL_SPEED = 1;
+
+        function calculateDimensions() {
+            const currentItems = Array.from(track.children);
+            const itemWidthWithGap = currentItems[1].offsetLeft - currentItems[0].offsetLeft;
+            singleSetWidth = itemWidthWithGap * numOriginals;
+            
+            if (currentTranslate === 0) {
+                currentTranslate = -singleSetWidth;
+                previousTranslate = currentTranslate;
+            }
+        }
+
+        function animate() {
+            if (!isDragging && !isHovering) {
+                currentTranslate -= AUTO_SCROLL_SPEED;
+            }
+
+            if (currentTranslate <= -(singleSetWidth * 2)) {
+                currentTranslate += singleSetWidth;
+                previousTranslate += singleSetWidth;
+            } else if (currentTranslate >= 0) {
+                currentTranslate -= singleSetWidth;
+                previousTranslate -= singleSetWidth;
+            }
+
+            track.style.transform = `translateX(${currentTranslate}px)`;
+            animationID = requestAnimationFrame(animate);
+        }
+
+        function dragStart(e) {
+            isDragging = true;
+            startPos = getPositionX(e); 
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            const currentPosition = getPositionX(e);
+            const distanceMoved = currentPosition - startPos; 
+            currentTranslate = previousTranslate + distanceMoved;
+            
+            if (currentTranslate <= -(singleSetWidth * 2)) {
+                currentTranslate += singleSetWidth;
+                previousTranslate += singleSetWidth;
+                startPos = currentPosition; 
+            } else if (currentTranslate >= 0) {
+                currentTranslate -= singleSetWidth;
+                previousTranslate -= singleSetWidth;
+                startPos = currentPosition; 
+            }
+        }
+
+        function dragEnd() {
+            isDragging = false;
+            previousTranslate = currentTranslate;
+        }
+
+        function getPositionX(event) {
+            return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+        }
+
+        wrapper.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                e.preventDefault();
+                currentTranslate -= e.deltaX;
+                previousTranslate = currentTranslate;
+            }
+        }, { passive: false });
+
+        wrapper.addEventListener('mousedown', dragStart);
+        window.addEventListener('mousemove', drag);
+        window.addEventListener('mouseup', dragEnd);
+        wrapper.addEventListener('mouseleave', () => { if (isDragging) dragEnd(); });
+
+        wrapper.addEventListener('touchstart', dragStart, { passive: true });
+        window.addEventListener('touchmove', drag, { passive: true });
+        window.addEventListener('touchend', dragEnd);
+
+        window.addEventListener('resize', calculateDimensions);
+        
+        setTimeout(() => {
+            calculateDimensions();
+            animate();
+            setupReelInteractivity();
+        }, 100);
+
+        // 2. SETUP REEL HOVER, AUDIO & MUTE BUTTON LOGIC (Vimeo)
+        function setupReelInteractivity() {
+            document.querySelectorAll('.reel').forEach(reel => {
+                const iframe = reel.querySelector('iframe');
+                const muteBtn = reel.querySelector('.reel-mute-btn');
+                let player = null;
+
+                if (iframe) {
+                    player = new Vimeo.Player(iframe);
+                    player.setVolume(0.5).catch(() => {});
+                    player.setMuted(true).catch(() => {});
+                    player.play().catch(() => {});
+                }
+                if (muteBtn) {
+                    muteBtn.innerHTML = muteSVG;
+                }
+
+                // Hover (Turn on audio if global state allows)
+                reel.addEventListener('mouseenter', () => {
+                    isHovering = true;
+                    if (player) {
+                        player.play().catch(() => {});
+                        player.setMuted(!isGlobalAudioON).catch(() => {});
+                        if (isGlobalAudioON) {
+                            player.setVolume(0.5).catch(() => {});
+                        }
+                        if (muteBtn) muteBtn.innerHTML = isGlobalAudioON ? unmuteSVG : muteSVG;
+                    }
+                });
+
+                // Leave (Always mute)
+                reel.addEventListener('mouseleave', () => {
+                    isHovering = false; 
+                    if (player) {
+                        player.setMuted(true).catch(() => {});
+                    }
+                });
+
+                // Global Mute Toggle via Button
+                if (muteBtn) {
+                    muteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        
+                        isGlobalAudioON = !isGlobalAudioON; 
+                        
+                        if (player) {
+                            player.setMuted(!isGlobalAudioON).catch(() => {});
+                            if (isGlobalAudioON) {
+                                player.setVolume(0.5).catch(() => {});
+                            }
+                        }
+                        
+                        // Visually update the SVG icon on all reels across the track
+                        document.querySelectorAll('.reel-mute-btn').forEach(btn => {
+                            btn.innerHTML = isGlobalAudioON ? unmuteSVG : muteSVG;
+                        });
+                    });
+                }
+            });
+        }
+    });
+  </script>
+</body>
+</html>
