@@ -591,6 +591,175 @@
     .whatsapp-tooltip { background: #1a1a1a; border: 1px solid rgba(37,211,102,0.3); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; padding: 8px 16px; border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(10px); transition: opacity 0.3s, transform 0.3s; }
     .whatsapp-fab:hover .whatsapp-tooltip { opacity: 1; transform: translateX(0); }
     @media (max-width:768px) { .whatsapp-fab { bottom: 20px; right: 20px; } .whatsapp-tooltip { display: none; } }
+    :root {
+  --bg: #080908;
+  --green: #b7ff36;
+  --text: #f4f5f0;
+  --font: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+.reels-section {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.reels-title {
+  text-align: center;
+  color: var(--green);
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.reels-subtitle {
+  text-align: center;
+  margin: 8px 0 6px;
+  font-size: 1.5rem;
+}
+
+.reels-note {
+  text-align: center;
+  color: #888;
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+
+/* Carousel Wrapper & Track */
+.carousel-wrapper {
+  position: relative;
+  width: 100vw;
+  overflow: hidden;
+  padding: 60px 0;
+  cursor: grab;
+  touch-action: pan-y; /* Allows vertical page scroll while swiping horizontally */
+}
+.carousel-wrapper:active {
+  cursor: grabbing;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  will-change: transform;
+  padding-left: 24px;
+  align-items: center;
+}
+
+/* Individual Reel Card */
+.reel {
+  width: 220px;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  position: relative;
+}
+
+.reel iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* Bottom gradient for readable text */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 35%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hover Dim & Scale */
+.carousel-track:hover .reel:not(:hover) {
+  opacity: 0.5;
+}
+.carousel-track .reel:hover {
+  transform: scale(1.08);
+  opacity: 1;
+  border-color: var(--green);
+  z-index: 10;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Reel Text */
+.reel-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 18px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.reel-info h3 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+.reel-info p {
+  color: var(--green);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Pure White Mute Button */
+.reel-mute-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+  padding: 0;
+}
+.reel-mute-btn:hover {
+  transform: scale(1.15);
+}
+.reel:hover .reel-mute-btn {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .reel {
+    width: 180px;
+  }
+  .reel-mute-btn {
+    opacity: 1; /* Always visible on touch devices */
+  }
+}  
   </style>
 </head>
 <body>
@@ -678,14 +847,6 @@
                 </div>
               </div>
               <div class="reel">
-                <iframe loading="lazy" src="https://player.vimeo.com/video/1252426622?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="WeOnGo Edit"></iframe>
-                <button class="reel-mute-btn"></button>
-                <div class="reel-info">
-                  <h3>WeOnGo Edit</h3>
-                  <p>Commercial</p>
-                </div>
-              </div>
-              <div class="reel">
                 <iframe loading="lazy" src="https://player.vimeo.com/video/1252426675?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Butter Chicken"></iframe>
                 <button class="reel-mute-btn"></button>
                 <div class="reel-info">
@@ -726,14 +887,6 @@
                 </div>
               </div>
               <div class="reel">
-                <iframe loading="lazy" src="https://player.vimeo.com/video/1252426549?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Raga of Revenge"></iframe>
-                <button class="reel-mute-btn"></button>
-                <div class="reel-info">
-                  <h3>Raga of Revenge</h3>
-                  <p>Social Edit</p>
-                </div>
-              </div>
-              <div class="reel">
                 <iframe loading="lazy" src="https://player.vimeo.com/video/1252426040?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Tulasi"></iframe>
                 <button class="reel-mute-btn"></button>
                 <div class="reel-info">
@@ -749,18 +902,75 @@
                   <p>Showcase</p>
                 </div>
               </div>
-              <div class="reel">
-                <iframe loading="lazy" src="https://player.vimeo.com/video/1252426470?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Stylaria Text 5"></iframe>
-                <button class="reel-mute-btn"></button>
-                <div class="reel-info">
-                  <h3>Stylaria Text 5</h3>
-                  <p>Typography</p>
-                </div>
-              </div>
+     
           </div>
       </div>
+      
     </section>
+<section class="reels-section">
+  <h1 class="reels-title">My Work</h1>
+  <h2 class="reels-subtitle">Infinite Reels</h2>
+  <p class="reels-note">Auto-scrolling • Swipe &amp; Hover • Sound on touch</p>
 
+  <div class="carousel-wrapper" id="carouselWrapper">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- Add / duplicate .reel blocks with your Vimeo IDs -->
+                    <div class="reel">
+                <iframe loading="lazy" src="https://player.vimeo.com/video/1257764657?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Sample Reel 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>AI Reel</h3>
+                  <p>advertising</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe loading="lazy" src="https://player.vimeo.com/video/1257764653?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Sample Reel 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>AI Reel</h3>
+                  <p>advertising</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe loading="lazy" src="https://player.vimeo.com/video/1257764691?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Sample Reel 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>AI Reel</h3>
+                  <p>advertising</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe loading="lazy" src="https://player.vimeo.com/video/1257764751?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Sample Reel 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>AI Reel</h3>
+                  <p>advertising</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe loading="lazy" src="https://player.vimeo.com/video/1257765884?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Sample Reel 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>AI Reel</h3>
+                  <p>advertising</p>
+                </div>
+              </div>
+              <div class="reel">
+                <iframe loading="lazy" src="https://player.vimeo.com/video/1257764751?autoplay=1&loop=1&muted=0&autopause=0&api=1" allow="autoplay; fullscreen; picture-in-picture" title="Sample Reel 2"></iframe>
+                <button class="reel-mute-btn"></button>
+                <div class="reel-info">
+                  <h3>AI Reel</h3>
+                  <p>advertising</p>
+                </div>
+              </div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- Required for mute/unmute & hover audio control -->
+<script src="https://player.vimeo.com/api/player.js"></script>
     <section id="about">
       <div class="wrap about-grid">
         <div class="about-card reveal"><div class="big">2020<span style="font-size:2rem">+</span></div><p>My creative journey began in 2020, driven by a curiosity for filmmaking, visual storytelling and the craft behind every frame.</p><div style="height:1px;background:var(--line);margin:25px 0"></div><div class="eyebrow">Based in Kanpur, India</div></div>
@@ -1022,9 +1232,11 @@
       </svg>
     </a>
   </div>
+  
 
   <!-- Vimeo Player API -->
   <script src="https://player.vimeo.com/api/player.js"></script>
+  
 
   
 
@@ -1259,6 +1471,182 @@
             });
         }
     })();
+    (function initCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const wrapper = document.getElementById('carouselWrapper');
+  if (!track || !wrapper) return;
+
+  const originalReels = Array.from(track.children);
+  const numOriginals = originalReels.length;
+  if (numOriginals === 0) return;
+
+  const muteSVG = `<svg viewBox="0 0 24 24" width="24" height="24" fill="white" style="filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.6));"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>`;
+  const unmuteSVG = `<svg viewBox="0 0 24 24" width="24" height="24" fill="white" style="filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.6));"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>`;
+
+  // Global mute state (false = muted by default, true = audio plays on hover)
+  let isGlobalAudioON = false;
+
+  // 1. Clone reels for seamless infinite looping
+  for (let i = 0; i < 3; i++) {
+    originalReels.forEach(reel => {
+      track.appendChild(reel.cloneNode(true));
+    });
+  }
+
+  let isDragging = false;
+  let isHovering = false;
+  let startPos = 0;
+  let currentTranslate = 0;
+  let previousTranslate = 0;
+  let singleSetWidth = 0;
+
+  // Change to -1 if you ever want right-to-left instead of left-to-right
+  const AUTO_SCROLL_SPEED = 1; // +1 = LEFT TO RIGHT
+
+  function calculateDimensions() {
+    const currentItems = Array.from(track.children);
+    if (currentItems.length < 2) return;
+    const itemWidthWithGap = currentItems[1].offsetLeft - currentItems[0].offsetLeft;
+    singleSetWidth = itemWidthWithGap * numOriginals;
+
+    if (currentTranslate === 0) {
+      currentTranslate = -singleSetWidth;
+      previousTranslate = currentTranslate;
+    }
+  }
+
+  function wrapPosition() {
+    if (singleSetWidth <= 0) return;
+    if (currentTranslate <= -(singleSetWidth * 2)) {
+      currentTranslate += singleSetWidth;
+      previousTranslate += singleSetWidth;
+    } else if (currentTranslate >= 0) {
+      currentTranslate -= singleSetWidth;
+      previousTranslate -= singleSetWidth;
+    }
+  }
+
+  function animate() {
+    if (!isDragging && !isHovering) {
+      currentTranslate += AUTO_SCROLL_SPEED; // Moves LEFT -> RIGHT
+    }
+    wrapPosition();
+    track.style.transform = `translateX(${currentTranslate}px)`;
+    requestAnimationFrame(animate);
+  }
+
+  function getPositionX(event) {
+    return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+  }
+
+  function dragStart(e) {
+    isDragging = true;
+    startPos = getPositionX(e);
+  }
+
+  function drag(e) {
+    if (!isDragging) return;
+    const currentPosition = getPositionX(e);
+    const distanceMoved = currentPosition - startPos;
+    currentTranslate = previousTranslate + distanceMoved;
+
+    if (currentTranslate <= -(singleSetWidth * 2)) {
+      currentTranslate += singleSetWidth;
+      previousTranslate += singleSetWidth;
+      startPos = currentPosition;
+    } else if (currentTranslate >= 0) {
+      currentTranslate -= singleSetWidth;
+      previousTranslate -= singleSetWidth;
+      startPos = currentPosition;
+    }
+  }
+
+  function dragEnd() {
+    isDragging = false;
+    previousTranslate = currentTranslate;
+  }
+
+  // Horizontal mouse wheel / trackpad scroll
+  wrapper.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+      currentTranslate -= e.deltaX;
+      wrapPosition();
+      previousTranslate = currentTranslate;
+    }
+  }, { passive: false });
+
+  // Mouse drag
+  wrapper.addEventListener('mousedown', dragStart);
+  window.addEventListener('mousemove', drag);
+  window.addEventListener('mouseup', dragEnd);
+  wrapper.addEventListener('mouseleave', () => {
+    if (isDragging) dragEnd();
+  });
+
+  // Touch swipe
+  wrapper.addEventListener('touchstart', dragStart, { passive: true });
+  window.addEventListener('touchmove', drag, { passive: true });
+  window.addEventListener('touchend', dragEnd);
+
+  window.addEventListener('resize', calculateDimensions);
+
+  // Vimeo autoplay, hover & mute controls
+  function setupReelInteractivity() {
+    document.querySelectorAll('.reel').forEach(reel => {
+      const iframe = reel.querySelector('iframe');
+      const muteBtn = reel.querySelector('.reel-mute-btn');
+      let player = null;
+
+      if (iframe && typeof Vimeo !== 'undefined') {
+        player = new Vimeo.Player(iframe);
+        player.setVolume(0.5).catch(() => {});
+        player.setMuted(true).catch(() => {});
+        player.play().catch(() => {});
+      }
+
+      if (muteBtn) muteBtn.innerHTML = muteSVG;
+
+      reel.addEventListener('mouseenter', () => {
+        isHovering = true;
+        if (player) {
+          player.play().catch(() => {});
+          player.setMuted(!isGlobalAudioON).catch(() => {});
+          if (isGlobalAudioON) player.setVolume(0.5).catch(() => {});
+          if (muteBtn) muteBtn.innerHTML = isGlobalAudioON ? unmuteSVG : muteSVG;
+        }
+      });
+
+      reel.addEventListener('mouseleave', () => {
+        isHovering = false;
+        if (player) player.setMuted(true).catch(() => {});
+      });
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          isGlobalAudioON = !isGlobalAudioON;
+
+          if (player) {
+            player.setMuted(!isGlobalAudioON).catch(() => {});
+            if (isGlobalAudioON) player.setVolume(0.5).catch(() => {});
+          }
+
+          document.querySelectorAll('.reel-mute-btn').forEach(btn => {
+            btn.innerHTML = isGlobalAudioON ? unmuteSVG : muteSVG;
+          });
+        });
+      }
+    });
+  }
+
+  setTimeout(() => {
+    calculateDimensions();
+    animate();
+    setupReelInteractivity();
+  }, 100);
+})();
   </script>
+  
 </body>
 </html>
